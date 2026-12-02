@@ -3,6 +3,7 @@ import { type Env, runnerConfigured } from "./env.js";
 import { LoginError, clearSessionCookie, finishLogin, redirect, safeNext, sessionUser, startLogin } from "./session.js";
 import { deleteUserData, getUser } from "./stores.js";
 import { HourglassAccount } from "./account.js";
+import { HourglassError, SessionExpiredError } from "./hourglass.js";
 import { RunnerError, signInWindow, type Frame, type WindowInput } from "./runner.js";
 import { PAGE_CSP, consentPage, dashboardPage, escapeHtml, landingPage, simplePage } from "./page.js";
 
@@ -80,7 +81,19 @@ async function afterFrame(env: Env, userId: string, frame: Frame): Promise<Frame
   if (frame.state !== "connected") return frame;
   const jar = await signInWindow.cookies(env, userId);
   if (!jar) return frame;
-  const who = await new HourglassAccount(env, userId).adopt(jar);
+  let who: { name: string | null; congregation: string | null };
+  try {
+    who = await new HourglassAccount(env, userId).adopt(jar);
+  } catch (e) {
+    console.error("adopt failed", e instanceof Error ? `${e.name}: ${e.message}` : e);
+    const why =
+      e instanceof SessionExpiredError
+        ? "Hourglass didn't accept the copied sign-in (it answered 401)."
+        : e instanceof HourglassError
+          ? e.message
+          : `Saving the sign-in failed: ${e instanceof Error ? e.message : String(e)}`;
+    throw new HttpError(502, `Signed in, but this connector couldn't use the session. ${why}`);
+  }
   await signInWindow.close(env, userId).catch(() => undefined);
   return { ...frame, state: "closed", saved: who };
 }
@@ -189,8 +202,9 @@ export const defaultHandler = {
     } catch (e) {
       if (e instanceof LoginError) return errorPage(e.message);
       const status = e instanceof HttpError ? e.status : e instanceof RunnerError ? 400 : 500;
-      const message = status >= 500 ? "Something went wrong on our side. Try again in a moment." : (e as Error).message;
-      if (status >= 500) console.error("request failed", path, e instanceof Error ? e.message : e);
+      const message =
+        e instanceof HttpError ? e.message : status >= 500 ? "Something went wrong on our side. Try again in a moment." : (e as Error).message;
+      if (status >= 500) console.error("request failed", path, e instanceof Error ? `${e.name}: ${e.message}\n${e.stack ?? ""}` : e);
       if (path.startsWith("/api/")) return json(status, { error: message });
       return errorPage(message, status);
     }

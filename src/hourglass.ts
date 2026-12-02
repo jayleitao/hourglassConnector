@@ -11,6 +11,8 @@
 export const HOURGLASS_ORIGIN = "https://app.hourglass-app.com";
 const API = `${HOURGLASS_ORIGIN}/api/v0.2`;
 export const XSRF = "X-Hourglass-XSRF-Token";
+const USER_AGENT =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 export type CookieJar = Record<string, string>;
 
@@ -81,6 +83,7 @@ export class HourglassClient {
   async request<T>(method: "GET" | "PUT" | "POST" | "DELETE", path: string, body?: unknown): Promise<T> {
     const headers: Record<string, string> = {
       Accept: "application/json",
+      "User-Agent": USER_AGENT,
       Cookie: cookieHeader(this.jar),
       Origin: HOURGLASS_ORIGIN,
       Referer: `${HOURGLASS_ORIGIN}/v2/page/app`,
