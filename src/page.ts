@@ -100,6 +100,10 @@ export function dashboardPage(): string {
   <header><h2 style="margin:0">Sign in to Hourglass</h2>
     <div class="actions" style="margin:0"><button id="rbBack">Back</button><button id="rbHome">Start over</button><button id="rbDone">Close</button></div></header>
   <p id="rbStatus" class="small muted" style="margin:8px 0 0">Starting the browser…</p>
+  <div id="rbDesk" hidden style="margin-top:12px">
+    <p>A normal Chrome window opened on your Mac. Sign in to Hourglass there (Apple, Google, passkey or password) until you see your Hourglass home page, then come back and click the button.</p>
+    <div class="actions"><button id="rbSigned" class="primary">I've signed in</button></div>
+  </div>
   <div id="rbScreen" tabindex="0" role="application" aria-label="Remote browser: click and type here"><img id="rbImage" alt=""></div>
 </dialog>
 
@@ -135,7 +139,12 @@ let rb = null;
 function rbShow(f) {
   if (!rb) return;
   if (f.saved) { closeRemote(); flash("ok", "Connected to Hourglass as " + (f.saved.name || "you") + ". Claude can use it now."); return; }
-  if (f.state === "closed") { $("rbStatus").textContent = "The window closed. Click Start over or Close."; return; }
+  const desk = !!f.desktop;
+  $("rbDesk").hidden = !(desk && f.state === "desktop");
+  $("rbScreen").hidden = desk; $("rbBack").hidden = desk; $("rbHome").hidden = desk;
+  if (desk && f.state === "desktop") { $("rbStatus").textContent = "Waiting for you to sign in in the Chrome window on your Mac."; return; }
+  if (desk && f.state === "checking") { $("rbStatus").textContent = "Checking your Hourglass sign-in…"; return; }
+  if (f.state === "closed") { $("rbStatus").textContent = f.message || "The window closed. Click Start over or Close."; return; }
   if (f.image) $("rbImage").src = f.image;
   $("rbStatus").textContent = f.message || ("On " + (f.host || "…") + ". Click into the picture and type as usual.");
 }
@@ -178,6 +187,7 @@ function setupRemote() {
   $("rbBack").addEventListener("click", () => { rbSend({ type: "back" }); screen.focus(); });
   $("rbHome").addEventListener("click", () => { rbSend({ type: "home" }); screen.focus(); });
   $("rbDone").addEventListener("click", closeRemote);
+  $("rbSigned").addEventListener("click", () => { $("rbStatus").textContent = "Checking your Hourglass sign-in…"; $("rbDesk").hidden = true; rbSend({ type: "done" }); });
   $("rbDialog").addEventListener("cancel", (ev) => ev.preventDefault());
 }
 

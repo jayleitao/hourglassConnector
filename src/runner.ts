@@ -10,7 +10,9 @@ import { type Env, runnerConfigured } from "./env.js";
 export class RunnerError extends Error {}
 
 export interface Frame {
-  state: "open" | "connected" | "closed";
+  /** desktop/checking: an ordinary Chrome window on the Mac is open / being checked after "I've signed in". */
+  state: "open" | "connected" | "closed" | "desktop" | "checking";
+  desktop?: boolean;
   image?: string;
   host?: string;
   who?: string;
@@ -25,7 +27,8 @@ export type WindowInput =
   | { type: "key"; key: string }
   | { type: "scroll"; dy: number }
   | { type: "back" }
-  | { type: "home" };
+  | { type: "home" }
+  | { type: "done" };
 
 async function call<T>(env: Env, user: string, op: string, args: Record<string, unknown> = {}): Promise<T> {
   if (!runnerConfigured(env)) throw new RunnerError("The sign-in window isn't set up on this site (RUNNER_URL / RUNNER_SECRET).");
