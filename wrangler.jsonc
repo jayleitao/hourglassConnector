@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hourglass-connector",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat for the MCP SDK; global_fetch_strictly_public for Client ID Metadata Documents.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "routes": [{ "pattern": "hourglass.jasonleitao.com", "custom_domain": true }],
+  "vars": {
+    "PUBLIC_URL": "https://hourglass.jasonleitao.com"
+  },
+  // Create with: npx wrangler d1 create hourglass   (then paste the id here)
+  "d1_databases": [{ "binding": "DB", "database_name": "hourglass", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }],
+  // Create with: npx wrangler kv namespace create OAUTH_KV   (then paste the id here)
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "REPLACE_WITH_KV_ID" }],
+  // Daily keep-alive of saved Hourglass sessions (09:17 UTC).
+  "triggers": { "crons": ["17 9 * * *"] },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,15 @@
+# Copy to .dev.vars for `npm run dev`. Never commit .dev.vars.
+PUBLIC_URL=http://localhost:8787
+# 32+ random bytes each: openssl rand -base64 32
+SESSION_SECRET=
+TOKEN_KEY=
+# Google "Web application" OAuth client with redirect URI <PUBLIC_URL>/login/callback
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Only these emails may sign in (comma separated).
+ALLOWED_EMAILS=
+# Local testing only: sign in as this email without Google. Ignored unless PUBLIC_URL is localhost.
+DEV_LOGIN_EMAIL=
+# The runner whose browser window you sign in to Hourglass with (Social Connect's Fly app, or npm run runner locally there).
+# RUNNER_URL=http://127.0.0.1:8099
+# RUNNER_SECRET=

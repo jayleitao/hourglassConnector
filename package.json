@@ -1,0 +1,25 @@
+{
+  "name": "hourglass-connector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "test": "vitest run",
+    "migrate:local": "wrangler d1 migrations apply hourglass --local",
+    "migrate:remote": "wrangler d1 migrations apply hourglass --remote"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.2.4",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@cfworker/json-schema": "4.1.6",
+    "@types/node": "22.19.3",
+    "typescript": "5.9.3",
+    "vitest": "4.0.18",
+    "wrangler": "4.169.1"
+  }
+}
