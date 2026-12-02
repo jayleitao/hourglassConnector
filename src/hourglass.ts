@@ -74,7 +74,7 @@ export class HourglassClient {
   /** Set when the server changed a cookie; the caller saves the jar afterwards. */
   dirty = false;
 
-  constructor(private readonly jar: CookieJar, private readonly fetcher: Fetcher = fetch) {}
+  constructor(private readonly jar: CookieJar, private readonly fetcher: Fetcher = (input, init) => fetch(input, init)) {}
 
   get cookies(): CookieJar {
     return this.jar;
