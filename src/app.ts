@@ -69,6 +69,7 @@ function parseInput(body: unknown): WindowInput {
       break;
     case "back":
     case "home":
+    case "done":
       return { type: b.type };
   }
   throw new HttpError(400, "Bad input.");
