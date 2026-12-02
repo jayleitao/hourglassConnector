@@ -10,6 +10,6 @@ GOOGLE_CLIENT_SECRET=
 ALLOWED_EMAILS=
 # Local testing only: sign in as this email without Google. Ignored unless PUBLIC_URL is localhost.
 DEV_LOGIN_EMAIL=
-# The runner whose browser window you sign in to Hourglass with (Social Connect's Fly app, or npm run runner locally there).
+# The runner whose browser window you sign in to Hourglass with: Social Connect's runner on your Mac (https://runner.jasonleitao.com), or npm run runner there.
 # RUNNER_URL=http://127.0.0.1:8099
 # RUNNER_SECRET=

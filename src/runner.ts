@@ -1,5 +1,5 @@
 /**
- * The sign-in window: a real browser on the always-on runner (the same Fly service Social Connect
+ * The sign-in window: a real browser on the runner on your Mac, behind the tunnel (the same one Social Connect
  * uses, endpoint /v1/site). The person signs in to Hourglass there themselves, with Apple, Google,
  * a passkey or a password; the runner only shows them the page and passes on their clicks and keys.
  * Once Hourglass says who is signed in, this site takes a copy of the session cookies.

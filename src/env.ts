@@ -17,7 +17,7 @@ export interface Env {
   GOOGLE_CLIENT_ID: string;
   GOOGLE_CLIENT_SECRET: string;
 
-  /** The always-on runner whose browser window you sign in to Hourglass with (shared with Social Connect). */
+  /** The runner on your Mac (behind the tunnel) whose browser window you sign in to Hourglass with; shared with Social Connect. */
   RUNNER_URL?: string;
   RUNNER_SECRET?: string;
 
