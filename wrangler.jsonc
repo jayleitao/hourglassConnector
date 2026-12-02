@@ -10,9 +10,9 @@
     "PUBLIC_URL": "https://hourglass.jasonleitao.com"
   },
   // Create with: npx wrangler d1 create hourglass   (then paste the id here)
-  "d1_databases": [{ "binding": "DB", "database_name": "hourglass", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "hourglass", "database_id": "7789493d-2e9e-415e-b29c-63e34295dfc4", "migrations_dir": "migrations" }],
   // Create with: npx wrangler kv namespace create OAUTH_KV   (then paste the id here)
-  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "REPLACE_WITH_KV_ID" }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "4cdf05bbaf784f78a89f3a65f37579b3" }],
   // Daily keep-alive of saved Hourglass sessions (09:17 UTC).
   "triggers": { "crons": ["17 9 * * *"] },
   "observability": { "enabled": true }
